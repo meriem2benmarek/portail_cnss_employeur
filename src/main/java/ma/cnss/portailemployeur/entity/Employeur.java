@@ -12,6 +12,9 @@ public class Employeur {
     private String libelle;
     private String dernierePeriodeDeclarationCotisation;
 
+    public Employeur() {
+    }
+
     public Long getId() {
         return id;
     }

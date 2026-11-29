@@ -1,11 +1,15 @@
 package ma.cnss.portailemployeur.ws;
+
 import ma.cnss.portailemployeur.entity.Employeur;
 import ma.cnss.portailemployeur.service.EmployeurService;
+
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
-@RequestMapping("/employeur")
+@RequestMapping("/api/employeurs")
+@CrossOrigin("*")
 public class EmployeurWs {
 
     private final EmployeurService service;
@@ -14,33 +18,28 @@ public class EmployeurWs {
         this.service = service;
     }
 
-    // Ajouter
     @PostMapping
-    public Employeur ajouter(@RequestBody Employeur e) {
-        return service.ajouter(e);
+    public int save(@RequestBody Employeur employeur) {
+        return service.save(employeur);
     }
 
-    // Afficher tous
-    @GetMapping
-    public List<Employeur> afficher() {
-        return service.afficher();
-    }
-
-    // Rechercher par ID
-    @GetMapping("/{id}")
-    public Employeur rechercher(@PathVariable Long id) {
-        return service.rechercher(id);
-    }
-
-    // Modifier
     @PutMapping
-    public Employeur modifier(@RequestBody Employeur e) {
-        return service.modifier(e);
+    public int update(@RequestBody Employeur employeur) {
+        return service.update(employeur);
     }
 
-    // Supprimer
-    @DeleteMapping("/{id}")
-    public void supprimer(@PathVariable Long id) {
-        service.supprimer(id);
+    @DeleteMapping("/code/{code}")
+    public int deleteByCode(@PathVariable String code) {
+        return service.deleteByCode(code);
+    }
+
+    @GetMapping("/code/{code}")
+    public Employeur findByCode(@PathVariable String code) {
+        return service.findByCode(code);
+    }
+
+    @GetMapping
+    public List<Employeur> findAll() {
+        return service.findAll();
     }
 }
